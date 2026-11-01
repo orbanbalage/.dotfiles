@@ -1,4 +1,8 @@
 
+# use
+# dot_clean -m /path/to/directory
+# after moving files to USB...
+
 $directoryPath = "D:\"
 
 $filePatterns = @(
