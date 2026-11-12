@@ -1,0 +1,21 @@
+.DS_Store
+.devcontainer
+.editorconfig
+.git
+.github
+.gitignore
+.prettierrc
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+LICENSE.txt
+README.md
+SECURITY.md
+cache
+# custom
+lib
+log
+oh-my-zsh.sh
+plugins
+templates
+themes
+tools
