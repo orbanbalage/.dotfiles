@@ -1,0 +1,38 @@
+# Remove the line below to enable activating this configuration.
+# template = true
+
+# This is a starter configuration.
+# If you want to explore what each section of the configuration does in detail,
+# visit: https://machlit.github.io/cutler
+
+# cutler works by storing various different configurations in a table-like structure.
+# The example below is of storing the system preferences:
+
+# [set.menuextra.clock]           # The preference is put without the com.apple. prefix (here it is com.apple.menuextra.clock)
+# FlashDateSeparators = true      # Then there is the setting which you want to change and its value.
+# Show24Hour = false
+# ShowAMPM = false
+# ShowDate = 2
+# ShowDayOfWeek = false
+# ShowSeconds = true
+
+[set.finder]                    # Some examples have been included for your convenience.
+ShowPreviewPane = true			# (Finder, Dock, Trackpad etc.)
+ShowPathbar = true
+ShowStatusBar = true
+
+[set.dock]                      # Sample Settings for Dock:
+# tilesize = 50                   # This will change the dock's size to 50.
+# autohide = true                 # This will autohide the dock.
+# static-only = true              # Ony running apps will be shown on the dock.
+wvous-bl-corner = 13   # Lock Screen
+wvous-br-corner = 4    # Desktop
+wvous-tl-corner = 5    # Start screen saver
+wvous-tr-corner = 3    # Show application windows
+
+[set.desktopservices]
+DSDontWriteNetworkStores = true
+DSDontWriteUSBStores = true
+
+[set.NSGlobalDomain] # For global domains, use the NSGlobalDomain key.
+AppleKeyboardUIMode = 2
