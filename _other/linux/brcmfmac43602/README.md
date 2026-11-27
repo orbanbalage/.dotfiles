@@ -1,11 +1,15 @@
+# Where to move the file
+
+
+```
 sudo mv brcmfmac43602-pcie.txt "brcmfmac43602-pcie.Apple Inc.-MacBookPro14,3.txt"
 
 /lib/firmware/brcm
 
 cat /lib/firmware/brcm/brcmfmac43602-pcie.Apple\ Inc.-MacBookPro14\,3.txt
+```
 
-
-
+```
 balazs-macbookpro143:[borban]:~$ dmesg | grep brcm
 [    2.501214] usbcore: registered new interface driver brcmfmac
 [    2.625487] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43602-pcie for chip BCM43602/2
@@ -16,12 +20,12 @@ balazs-macbookpro143:[borban]:~$ dmesg | grep brcm
 [    3.170778] bluetooth hci0: Direct firmware load for brcm/BCM.hcd failed with error -2
 [    3.170780] Bluetooth: hci0: BCM: Patch brcm/BCM.hcd not found
 [   12.890173] ieee80211 phy0: brcmf_inetaddr_changed: fail to get arp ip table err:-52
-
+```
 
 jepp, mukodik:
 (mert amikor nem volt semmi se, akkor 2x error volt. Direct firmware load -MBP14,3, es aztan csak pcie.txt. most beraktuk elsobe a Mac-et es mukodik.
 
-
+```
 balazs-macbookpro143:[borban]:~$ dmesg | grep brcm
 [    2.330417] usbcore: registered new interface driver brcmfmac
 [    2.452327] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43602-pcie for chip BCM43602/2
@@ -32,3 +36,4 @@ balazs-macbookpro143:[borban]:~$ dmesg | grep brcm
 [    3.124852] Bluetooth: hci0: BCM: Patch brcm/BCM.hcd not found
 [   17.890812] ieee80211 phy0: brcmf_inetaddr_changed: fail to get arp ip table err:-52
 balazs-macbookpro143:[borban]:~$ 
+```

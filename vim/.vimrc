@@ -15,3 +15,4 @@ set re=0 "needed for TypeScript files throwing: 'redrawtime' exceeded, syntax hi
 " after Primeagen DSA course:
 set autoindent
 set tabstop=4
+set colorcolumn=80
