@@ -5,6 +5,13 @@ colorscheme molokai
 set termguicolors
 set number
 set relativenumber
+
+" make current/focused line number yellow:
+"set number
+"set cursorline
+"set cursorlineopt=number
+"highlight CursorLineNr ctermfg=Yellow guifg=#FFFF00 gui=bold
+
 set ruler
 set is hls
 autocmd BufNewFile,BufRead *.school_aliases,*.git_aliases set syntax=sh
