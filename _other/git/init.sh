@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# TBD, include file in .gitconfig?
+# https://stackoverflow.com/questions/1557183/include-import-a-file-in-gitconfig
+
 # https://docs.github.com/en/get-started/git-basics/setting-your-username-in-git
 git config --global user.name "Balázs Orbán"
 
