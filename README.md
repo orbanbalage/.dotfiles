@@ -14,14 +14,15 @@ stow zsh
 
 mv ~/.oh-my-zsh/custom/aliases.zsh ~/.dotfiles/oh-my-zsh/.oh-my-zsh/custom/aliases.zsh
 stow oh-my-zsh
-
 ```
 
 ## Local and Global Ignore Lists
-echo "\.DS_Store" >> ~/.stow-global-ignore
-- .also needed in any .stow-local-ignore files, because that overrides the global..???
-~/.stow-global-ignore (can I put this in stow as well?? => yes, done)
-.stow-local-ignore => used for the `scripts` directory, exclude everything there
+`~echo "\.DS_Store" >> ~/.stow-global-ignore~`
+(add also to any .stow-local-ignore files)
+
+`~~/.stow-global-ignore~` (can I put this in stow as well?? => yes, done)
+
+.stow-local-ignore => used for the `_other` directory, exclude everything there
 
 ## Verify what is stowed
-find ~ -maxdepth 3 -type l -ls | grep "dotfiles/"
+`find ~ -maxdepth 3 -type l -ls | grep "dotfiles/"`
