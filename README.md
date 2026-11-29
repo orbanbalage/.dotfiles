@@ -23,7 +23,11 @@ stow oh-my-zsh
 (add the .DS_Store to any `.stow-local-ignore` files!)
 (can I put this in stow as well?? => yes, done!)
 
+<<<<<<< HEAD
 .stow-local-ignore => used for the `_other` directory, exclude everything there
+=======
+`.stow-local-ignore` => used for the `_other` directory, exclude everything there
+>>>>>>> 4ccb63c (use diff hack to highlight code in red instead of strikethrough)
 
 ## Verify what is stowed
 `find ~ -maxdepth 3 -type l -ls | grep "dotfiles/"`
