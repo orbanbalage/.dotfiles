@@ -17,12 +17,11 @@ stow oh-my-zsh
 ```
 
 ## Local and Global Ignore Lists
+```diff
+- echo "\.DS_Store" >> ~/.stow-global-ignore
 ```
-~echo "\.DS_Store" >> ~/.stow-global-ignore~
-```
-(add also to any .stow-local-ignore files)
-
-`~~/.stow-global-ignore~` (can I put this in stow as well?? => yes, done)
+(add the .DS_Store to any `.stow-local-ignore` files!)
+(can I put this in stow as well?? => yes, done!)
 
 .stow-local-ignore => used for the `_other` directory, exclude everything there
 
