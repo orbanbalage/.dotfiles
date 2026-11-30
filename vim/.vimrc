@@ -23,3 +23,7 @@ set re=0 "needed for TypeScript files throwing: 'redrawtime' exceeded, syntax hi
 set autoindent
 set tabstop=4
 set colorcolumn=80
+
+" 42 Header, invoke with F1 or !Stdheader
+let g:user42 = "borban"
+let g:mail42 = "borban@student.42.fr"

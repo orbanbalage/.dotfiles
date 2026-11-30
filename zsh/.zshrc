@@ -126,7 +126,8 @@ ZSH_COLORIZE_STYLE="material"
 export LANG="en_US.UTF-8"
 export LC_ALL="en_US.UTF-8"
 
-
+# colored manpages via. bat
+export MANPAGER="bat -lpman"
 
 # Preferred editor for local and remote sessions
 # if [[ -n $SSH_CONNECTION ]]; then
@@ -376,6 +377,11 @@ export PROMPT='${COLOR_USR}%n ${COLOR_DIR}%2~ ${COLOR_GIT}$(parse_git_branch)${C
 # --- tehát lehetne hogy 42_User, 42_Mail, és kész, szépen működne...
 #export USER="borban" ### this breaks Ruby, and thereby brew... "Error: User borban doesn't exist"
 #export MAIL="borban@student.42.fr"
+
+# there is a better way! - after inspecting ~/.vim/plugin/stdheader.vim
+# put the variables in .vimrc!
+#let g:user42 = "borban"
+#let g:mail42 = "borban@student.42.fr"
 
 
 # this is not set automatically, caused issues with sbt, as it was set to an old Cellar location

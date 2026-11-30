@@ -22,7 +22,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 uv python install
 
 # Python >=3.9
-pip install Pygments
+sudo uv pip install Pygments --system
 
 # /Users/orbanbalage/.oh-my-zsh/custom/plugins
 cd "${ZSH_CUSTOM:-$ZSH/custom}/plugins"
@@ -33,3 +33,7 @@ git clone "https://github.com/z-shell/F-Sy-H.git"
 # macOS Settings Configuration as Code
 # ###
 curl -fsSL https://hitblast.github.io/cutler/install.sh | /bin/bash
+
+brew install bat
+
+bat -A /etc/hosts
