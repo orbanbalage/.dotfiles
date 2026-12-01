@@ -91,17 +91,30 @@ plugins=(colorize F-Sy-H)
 # removed pyenv, because it screams and wants to fix pyenv to be properly and fully installed
 # added it back on 2024-12-11:
 export PYENV_ROOT="$HOME/.pyenv"
-[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH" && eval "$(pyenv init -)"
 
 
 # plugin nice, but no: colored-man-pages
 
-
+# colored manpages via. bat
+export MANPAGER="bat -lpman"
 
 # zsh-completions
+# https://github.com/zsh-users/zsh-completions#oh-my-zsh
 ##fpath+="${ZSH_CUSTOM:-"$ZSH/custom"}/plugins/zsh-completions/src"
+# Update your ~/.zshrc configuration before sourcing oh-my-zsh:
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
+# autoload -U compinit && compinit
+# This prevents compinit from being called twice and significantly improves shell startup time.
+
+
+# therefore let's move Grok here too:
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<
+
 
 
 # start OMZ
@@ -110,7 +123,6 @@ source $ZSH/oh-my-zsh.sh
 
 # this used to work out of the box, but maybe something changed, so adding:
 zstyle ':omz:update' mode auto
-
 
 
 ZSH_COLORIZE_STYLE="material"
@@ -126,8 +138,6 @@ ZSH_COLORIZE_STYLE="material"
 export LANG="en_US.UTF-8"
 export LC_ALL="en_US.UTF-8"
 
-# colored manpages via. bat
-export MANPAGER="bat -lpman"
 
 # Preferred editor for local and remote sessions
 # if [[ -n $SSH_CONNECTION ]]; then
@@ -177,13 +187,14 @@ export MANPAGER="bat -lpman"
 
 
 # Chruby
+if [[ -d /usr/local/opt/chruby/ ]]; then
 #
 # Add the following to the ~/.bash_profile or ~/.zshrc file:
-  source /usr/local/opt/chruby/share/chruby/chruby.sh
+	source /usr/local/opt/chruby/share/chruby/chruby.sh
 #
 # To enable auto-switching of Rubies specified by .ruby-version files,
 # add the following to ~/.bash_profile or ~/.zshrc:
-  source /usr/local/opt/chruby/share/chruby/auto.sh
+	source /usr/local/opt/chruby/share/chruby/auto.sh
 
 
 #!!! Compiling ruby 3.2.2 failed!
@@ -197,8 +208,8 @@ export MANPAGER="bat -lpman"
 # still fails...
 # 
 # this is then set with chruby:
-chruby ruby-3.2.2
-
+	chruby ruby-3.2.2
+fi
 
 
 
@@ -333,7 +344,7 @@ compdef _dotnet_zsh_complete dotnet
 # ja OK az OMZ az csak egy fancy "source"-oló... plugin manager...
 #zi load z-shell/F-Sy-H # <- https://wiki.zshell.dev/docs/guides/commands
 
-source ~/perl5/perlbrew/etc/bashrc
+[[ -d ~/perl5/perlbrew ]] && source ~/perl5/perlbrew/etc/bashrc
 
 
 # commented out from .bashrc:
@@ -406,8 +417,3 @@ export PATH="$PATH:/Users/orbanbalage/.local/bin"
 # Added by Antigravity CLI installer
 export PATH="/Users/orbanbalage/.local/bin:$PATH"
 
-# >>> grok installer >>>
-export PATH="$HOME/.grok/bin:$PATH"
-fpath=(~/.grok/completions/zsh $fpath)
-autoload -Uz compinit && compinit -C
-# <<< grok installer <<<

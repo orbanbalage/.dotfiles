@@ -1,5 +1,7 @@
 #!/bin/zsh
 
+path=$(pwd)
+
 # brew is step 0, probably already done
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
@@ -8,6 +10,17 @@
 # OMZ + Feature-rich Syntax Highlighting for Zsh
 # ###
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+
+# https://github.com/zsh-users/zsh-completions#oh-my-zsh
+git clone https://github.com/zsh-users/zsh-completions.git \
+  ${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions
+
+# vim themes
+mkdir ~/.vimrc
+cd ~/.vimrc
+git clone "https://github.com/tomasr/molokai"
+git clone "https://github.com/ku1ik/vim-monokai"
+git clone "https://github.com/gosukiwi/vim-atom-dark"
 
 
 # init pyenv first?
@@ -37,3 +50,6 @@ curl -fsSL https://hitblast.github.io/cutler/install.sh | /bin/bash
 brew install bat
 
 bat -A /etc/hosts
+
+cd $mypath
+
