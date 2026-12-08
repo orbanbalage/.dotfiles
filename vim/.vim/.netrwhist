@@ -1,0 +1,12 @@
+let g:netrw_dirhistmax  =10
+let g:netrw_dirhistcnt =6
+let g:netrw_dirhist_6='/Users/orbanbalage/.dotfiles/storage'
+let g:netrw_dirhist_5='/Users/orbanbalage/.dotfiles/git'
+let g:netrw_dirhist_4='/Users/orbanbalage/.dotfiles'
+let g:netrw_dirhist_3='/Users/orbanbalage/.dotfiles/termux'
+let g:netrw_dirhist_2='/Users/orbanbalage/.dotfiles'
+let g:netrw_dirhist_1='/Users/orbanbalage/.dotfiles/vim'
+let g:netrw_dirhist_0='/Users/orbanbalage/.dotfiles'
+let g:netrw_dirhist_9='/Users/orbanbalage/.dotfiles/zsh'
+let g:netrw_dirhist_8='/Users/orbanbalage/.dotfiles'
+let g:netrw_dirhist_7='/Users/orbanbalage'
