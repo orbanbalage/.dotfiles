@@ -16,11 +16,12 @@ git clone https://github.com/zsh-users/zsh-completions.git \
   ${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions
 
 # vim themes
-mkdir ~/.vimrc
-cd ~/.vimrc
-git clone "https://github.com/tomasr/molokai"
-git clone "https://github.com/ku1ik/vim-monokai"
-git clone "https://github.com/gosukiwi/vim-atom-dark"
+# moved to stow...
+#mkdir ~/.vimrc
+#cd ~/.vimrc
+#git clone "https://github.com/tomasr/molokai"
+#git clone "https://github.com/ku1ik/vim-monokai"
+#git clone "https://github.com/gosukiwi/vim-atom-dark"
 
 
 # init pyenv first?
