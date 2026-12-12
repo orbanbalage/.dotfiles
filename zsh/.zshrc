@@ -97,7 +97,7 @@ export PYENV_ROOT="$HOME/.pyenv"
 # plugin nice, but no: colored-man-pages
 
 # colored manpages via. bat
-export MANPAGER="bat -lpman"
+export MANPAGER="bat -plman"
 
 # zsh-completions
 # https://github.com/zsh-users/zsh-completions#oh-my-zsh
