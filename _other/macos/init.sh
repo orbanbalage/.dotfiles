@@ -52,8 +52,9 @@ fi
 
 uv python install
 
-# I forgot for which syntax highlighter this is...
-echo "sudo to install Pygments"
+# omz built-in colorize plugin needs Pygments, it's the default engine
+# https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/colorize/README.md
+echo "sudo to install Pygments with uv pip as system"
 # Python >=3.9
 sudo uv pip install Pygments --system
 
