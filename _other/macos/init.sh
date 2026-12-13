@@ -1,15 +1,23 @@
-#!/bin/zsh
+#!/bin/bash
+# need to run in bash mode for bashisms, like [[ -f ]]
+
+# abort on error:
+# set -e
 
 path=$(pwd)
 
 # brew is step 0, probably already done
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+[[ ! -f $(which brew) ]] && echo "installing brew" &&  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# code cli for VSCode
+[[ ! -f /usr/local/bin/code ]] && ln -sf /usr/local/bin/code "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
 
 
 # ###
 # OMZ + Feature-rich Syntax Highlighting for Zsh
 # ###
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+[[ "omz not found" == $(which omz) ]] && sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+
 
 # https://github.com/zsh-users/zsh-completions#oh-my-zsh
 git clone https://github.com/zsh-users/zsh-completions.git \
@@ -22,8 +30,6 @@ git clone https://github.com/zsh-users/zsh-completions.git \
 #git clone "https://github.com/tomasr/molokai"
 #git clone "https://github.com/ku1ik/vim-monokai"
 #git clone "https://github.com/gosukiwi/vim-atom-dark"
-
-
 # init pyenv first?
 # brew install pyenv
 
