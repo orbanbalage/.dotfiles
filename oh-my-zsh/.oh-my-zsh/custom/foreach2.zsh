@@ -1,4 +1,4 @@
-# foreach [-d DELIM] cmd args...   < file
+# foreach2 [-d DELIM] cmd args...   < file
 #
 # Reads lines from stdin, splits each on DELIM (default ';'), and runs the
 # command once per line. Fields are available as {1} {2} ... and the whole
@@ -6,31 +6,34 @@
 # (e.g. {1}.bak). If no placeholder is used, the line's fields are
 # appended as arguments.
 #
-#   cat links.txt | foreach ytdl {1} -o {2}
-#   foreach -d , echo {2}-{1} < data.csv
-#   ls *.mp4 | foreach mv {} /tmp/
+#   cat links.txt | foreach2 ytdl {1} -o {2}
+#   foreach2 -d , echo {2}-{1} < data.csv
+#   ls *.mp4 | foreach2 mv {} /tmp/
 
-# `foreach` is a zsh reserved word; disable it so we can define a function.
-disable -r foreach
 
-_foreach_usage() {
+_foreach2_usage() {
   print -u2 -r -- 'usage:
-cat links.txt | foreach ytdl {1} -o {2}
-foreach ytdl '\''{1}'\'' -o '\''{2}'\'' < links.txt
-< links.txt foreach ytdl {1} -o {2}'
+cat links.txt | foreach2 ytdl {1} -o {2}
+foreach2 ytdl '\''{1}'\'' -o '\''{2}'\'' < links.txt
+< links.txt foreach2 ytdl {1} -o {2}
+
+native ZSH version:
+for line in ${(f)"$(<links.txt)"}; {
+  ytdl "${line%%;*}" -o "${line#*;}"
+}'
 }
 
-foreach() {
+foreach2() {
   emulate -L zsh
   setopt local_options no_unset
 
   local delim=';'
   if [[ ${1-} == -d ]]; then
-    (( $# >= 2 )) || { _foreach_usage; return 2 }
+    (( $# >= 2 )) || { _foreach2_usage; return 2 }
     delim=$2; shift 2
   fi
-  (( $# )) || { _foreach_usage; return 2 }
-  [[ -t 0 ]] && { _foreach_usage; return 2 }
+  (( $# )) || { _foreach2_usage; return 2 }
+  [[ -t 0 ]] && { _foreach2_usage; return 2 }
 
   local line arg rc used rest out
   local -i n=0 failed=0 idx
@@ -71,7 +74,7 @@ foreach() {
     "${args[@]}" </dev/null
     rc=$?
     if (( rc )); then
-      print -u2 "foreach: line $n failed (exit $rc): $line"
+      print -u2 "foreach2: line $n failed (exit $rc): $line"
       (( failed++ ))
     fi
   done
