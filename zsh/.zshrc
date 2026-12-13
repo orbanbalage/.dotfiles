@@ -344,6 +344,10 @@ compdef _dotnet_zsh_complete dotnet
 # ja OK az OMZ az csak egy fancy "source"-oló... plugin manager...
 #zi load z-shell/F-Sy-H # <- https://wiki.zshell.dev/docs/guides/commands
 
+
+# https://perlbrew.pl/
+# \curl -L https://install.perlbrew.pl | bash
+
 [[ -d ~/perl5/perlbrew ]] && source ~/perl5/perlbrew/etc/bashrc
 
 
@@ -417,3 +421,8 @@ export PATH="$PATH:/Users/orbanbalage/.local/bin"
 # Added by Antigravity CLI installer
 export PATH="/Users/orbanbalage/.local/bin:$PATH"
 
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<
