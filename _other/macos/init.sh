@@ -3,6 +3,14 @@
 
 # abort on error:
 # set -e
+set -eE -o functrace
+
+failure() {
+  local lineno=$1
+  local msg=$2
+  echo "Failed at $lineno: $msg"
+}
+trap 'failure ${LINENO} "$BASH_COMMAND"' ERR
 
 path=$(pwd)
 
@@ -19,9 +27,12 @@ path=$(pwd)
 [[ "omz not found" == $(which omz) ]] && sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 
 
-# https://github.com/zsh-users/zsh-completions#oh-my-zsh
-git clone https://github.com/zsh-users/zsh-completions.git \
-  ${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions
+# zsh-completions:
+if [[ ! -d ${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions ]]; then
+	# https://github.com/zsh-users/zsh-completions#oh-my-zsh
+	git clone https://github.com/zsh-users/zsh-completions.git \
+	  ${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions
+fi
 
 # vim themes
 # moved to stow...
@@ -37,24 +48,29 @@ git clone https://github.com/zsh-users/zsh-completions.git \
 # uv is a Python package and project manager from Astral 
 # that replaces pip, pip-tools, pyenv, and virtualenv with one tool.
 # https://docs.astral.sh/uv/
-curl -LsSf https://astral.sh/uv/install.sh | sh
+[[ "uv not found" == $(which uv) ]] && curl -LsSf https://astral.sh/uv/install.sh | sh
 
 uv python install
 
+# I forgot for which syntax highlighter this is...
+echo "sudo to install Pygments"
 # Python >=3.9
 sudo uv pip install Pygments --system
 
-# /Users/orbanbalage/.oh-my-zsh/custom/plugins
-cd "${ZSH_CUSTOM:-$ZSH/custom}/plugins"
-git clone "https://github.com/z-shell/F-Sy-H.git"
+# Feature-rich Syntax Highlighting for Zsh
+if [[ ! -d ${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/F-Sy-H ]]; then
+	# https://github.com/z-shell/F-Sy-H#direct-source
+	git clone https://github.com/z-shell/F-Sy-H.git \
+	  ${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/F-Sy-H
+fi
 
 
 # ###
 # macOS Settings Configuration as Code
 # ###
-curl -fsSL https://hitblast.github.io/cutler/install.sh | /bin/bash
+[[ "cutler not found" == $(which cutler) ]] && curl -fsSL https://hitblast.github.io/cutler/install.sh | /bin/bash
 
-brew install bat
+[[ "bat not found" == $(which bat) ]] && brew install bat
 
 bat -A /etc/hosts
 
