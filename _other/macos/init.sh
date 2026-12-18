@@ -21,6 +21,18 @@ path=$(pwd)
 [[ ! -f /usr/local/bin/code ]] && ln -sf /usr/local/bin/code "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
 
 
+# https://github.com/sbarex/SourceCodeSyntaxHighlight
+brew install syntax-highlight
+open '/Applications/Syntax Highlight.app'
+
+
+# https://github.com/sbarex/QLMarkdown
+brew install --cask qlmarkdown
+open '/Applications/QLMarkdown.app'
+
+read -s -k '?Quick Look extensions should be enabled now, you can check in _System preferences > Extensions > Quick Look_ // PRESS ANY KEY TO CONTINUE'
+
+
 # ###
 # OMZ + Feature-rich Syntax Highlighting for Zsh
 # ###
