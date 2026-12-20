@@ -1,0 +1,7 @@
+https://zed.dev/download
+https://cmder.app
+https://github.com/Hi9841/Prism/releases/latest
+https://github.com/ShayanAbbas1/dbdelve/releases/latest
+https://filepilot.tech/download
+https://github.com/orbanbalage/tasksched-rs
+https://github.com/orbanbalage/event-viewer-rs
